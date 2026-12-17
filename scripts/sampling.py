@@ -1,6 +1,6 @@
 import random
 import shutil
-from src.constants import (
+from svic.constants import (
     DATA_IMG_DIR,
     DATA_INT_DIR,
     IMG_CLASSES,

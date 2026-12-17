@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { email = "mvandenhaezevelde@gmail.com" }
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "charset-normalizer==3.5.3",
     "colorama==0.4.6",
@@ -39,6 +39,8 @@ dependencies = [
     "pyzmq==27.3.0",
     "requests==2.34.2",
     "stack-data==0.6.3",
+    "torch",
+    "torchvision",
     "tornado==6.6.2",
     "tqdm==4.70.2",
     "traitlets==5.16.1",
@@ -49,9 +51,19 @@ dependencies = [
     "widgetsnbextension==4.0.16",
 ]
 
-[project.scripts]
-svic = "svic:main"
-
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/svic"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+torchaudio = { index = "pytorch-cu126" }

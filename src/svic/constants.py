@@ -18,3 +18,12 @@ DATA_PROC_DIR = ROOT_DIR / "data/03_processed"
 SEED = 42
 IMG_CLASSES = ["hot_dog"]
 IMG_EXT = {".jpg", ".jpeg", ".png"}
+
+
+# CNN
+CLASSES = ["hot_dog", "not_hot_dog"]
+IMG_INTPUT_SIZE = 128
+BATCH_SIZE = 32
+EPOCHS = 15
+LEARNING_RATE = 1e-3
+TRAIN_TEST_SPLIT = 0.3
