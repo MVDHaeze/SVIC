@@ -1,26 +1,16 @@
 import io
-import os
 from contextlib import asynccontextmanager
 from typing import List
-
 import torch
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
+from svic.data import val_transform
+from svic.models.resnet import load_model
+from svic.utils.helpers import get_device
+from svic.constants import *
 
-from src.common import get_device, load_model, val_tf
-
-MAX_FILE_MB = float(os.getenv("MAX_FILE_MB", "5"))
-MAX_FILES = int(os.getenv("MAX_FILES", "10"))
-MAX_PIXELS = int(os.getenv("MAX_PIXELS", str(25_000_000)))  # ~5000x5000
-ALLOWED_FORMATS = {"JPEG", "PNG", "BMP", "GIF", "WEBP"}
-
-MAX_FILE_BYTES = int(MAX_FILE_MB * 1024 * 1024)
-# Request body cap: all files + a little overhead for multipart boundaries
-MAX_REQUEST_BYTES = MAX_FILE_BYTES * MAX_FILES + 64 * 1024
-
-Image.MAX_IMAGE_PIXELS = MAX_PIXELS  # Pillow warns above this, errors above 2x
-
+Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 state = {}
 
 
@@ -32,7 +22,7 @@ async def lifespan(app: FastAPI):
     state.clear()
 
 
-app = FastAPI(title="Hot dog classifier", lifespan=lifespan)
+app = FastAPI(title="Seefood", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -88,7 +78,7 @@ def classify(file: UploadFile) -> dict:
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
         raise HTTPException(status_code=400, detail=f"'{name}' is not a valid image")
 
-    x = val_tf(img).unsqueeze(0).to(state["device"])
+    x = val_transform(img).unsqueeze(0).to(state["device"])
     with torch.inference_mode():
         prob_other = torch.sigmoid(state["model"](x)).item()
 
@@ -101,7 +91,7 @@ def classify(file: UploadFile) -> dict:
     }
 
 
-@app.get("/health")
+@app.get("/device")
 def health():
     return {"status": "ok", "device": str(state["device"])}
 

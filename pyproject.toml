@@ -42,6 +42,7 @@ dependencies = [
     "pyzmq==27.3.0",
     "requests==2.34.2",
     "stack-data==0.6.3",
+    "streamlit>=1.68.0",
     "torch",
     "torchvision",
     "tornado==6.6.2",
