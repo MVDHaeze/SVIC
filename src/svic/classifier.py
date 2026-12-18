@@ -1,13 +1,15 @@
 import argparse
 from pathlib import Path
-
 import torch
 from PIL import Image
-
-from svic.preprocessing import get_device, load_model, val_tf
+from svic.utils.helpers import get_device
+from svic.data import val_transform
+from svic.models.resnet import load_model
 from svic.constants import IMG_EXT
 
-parser = argparse.ArgumentParser(description="Classify new image(s): hot dog or other.")
+parser = argparse.ArgumentParser(
+    description="Seefood Ripoff: Binary Classifier for hot dogs"
+)
 parser.add_argument("path", type=Path, help="an image file or a folder of images")
 args = parser.parse_args()
 
@@ -24,7 +26,7 @@ if not files:
 
 with torch.no_grad():
     for f in files:
-        img = val_tf(Image.open(f).convert("RGB")).unsqueeze(0).to(device)
+        img = val_transform(Image.open(f).convert("RGB")).unsqueeze(0).to(device)
         prob_other = torch.sigmoid(model(img)).item()
         label = "other" if prob_other > 0.5 else "hot dog"
         confidence = prob_other if prob_other > 0.5 else 1 - prob_other

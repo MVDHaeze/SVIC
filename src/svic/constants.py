@@ -15,6 +15,7 @@ DATA_INT_DIR = ROOT_DIR / "data/02_int"
 DATA_PROC_DIR = ROOT_DIR / "data/03_processed"
 MODEL_DIR = ROOT_DIR / "models"
 MODEL_PATH = MODEL_DIR / "best_model.pt"
+MISCLASS_DIR = ROOT_DIR / "data/03_misclassified"
 
 # SAMPLING
 SEED = 42

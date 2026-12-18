@@ -2,16 +2,15 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, Subset
 from svic.utils.helpers import TwoFolderDataset, get_device, get_split_indices
-from svic.data import train_transformed, val_transformed
-from svic.models.cnn import SimpleCNN
+from svic.data import train_transform, val_transform
 from svic.constants import *
 from svic.models.resnet import ResNetBinClass
 
 torch.manual_seed(SEED)
 device = get_device()
 
-train_full = TwoFolderDataset(DATA_INT_DIR, transform=train_transformed)
-val_full = TwoFolderDataset(DATA_INT_DIR, transform=val_transformed)
+train_full = TwoFolderDataset(DATA_INT_DIR, transform=train_transform)
+val_full = TwoFolderDataset(DATA_INT_DIR, transform=val_transform)
 train_idx, val_idx = get_split_indices()
 
 train_loader = DataLoader(
